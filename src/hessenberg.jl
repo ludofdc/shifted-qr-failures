@@ -4,12 +4,12 @@
 """
 hessenberg_form(A) -> Matrix{Float64}
 
-Reduce the real square matrix `A` to upper Hessenberg form by Householder
-reflections.
+Reduce the real square matrix A to upper Hessenberg form by Householder
+reflections. It works in-place, no memory is allocated.
 
 Returns a new matrix H = Q'*A*Q, with Q orthogonal, so H has the same
 eigenvalues as A. The entries of H below the first subdiagonal are set
-exactly to zero. `A` itself is not modified.
+exactly to zero. A itself is not modified.
 
 At step k, a reflector I - 2vv' is built from the subdiagonal part of
 column k and applied from the left (to zero that column below the
