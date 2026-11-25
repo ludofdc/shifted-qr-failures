@@ -21,4 +21,6 @@ include("deflation.jl")      # detecting negligible subdiagonal entries
 include("qr_algorithm.jl")   # the full iteration: steps + shifts + deflation + history
 include("test_matrices.jl")  # pathological and control matrices
 
+export swap_matrix, cyclic_permutation, random_hessenberg
+
 end # module
