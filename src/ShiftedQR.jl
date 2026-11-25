@@ -22,5 +22,6 @@ include("qr_algorithm.jl")   # the full iteration: steps + shifts + deflation + 
 include("test_matrices.jl")  # pathological and control matrices
 
 export swap_matrix, cyclic_permutation, random_hessenberg
+export hessenberg_form
 
 end # module
