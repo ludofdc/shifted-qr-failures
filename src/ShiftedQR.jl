@@ -23,5 +23,7 @@ include("test_matrices.jl")  # pathological and control matrices
 
 export swap_matrix, cyclic_permutation, random_hessenberg
 export hessenberg_form
+export givens_rotation
+export qr_step!
 
 end # module

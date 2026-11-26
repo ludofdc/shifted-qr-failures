@@ -1,6 +1,3 @@
-# This function takes in a matrix T and modifies it 
-# in place to Hessenberg form using Householder reduction.
-
 """
 hessenberg_form(A) -> Matrix{Float64}
 
