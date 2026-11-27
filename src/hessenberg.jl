@@ -2,7 +2,7 @@
 hessenberg_form(A) -> Matrix{Float64}
 
 Reduce the real square matrix A to upper Hessenberg form by Householder
-reflections. It works in-place, no memory is allocated.
+reflections. 
 
 Returns a new matrix H = Q'*A*Q, with Q orthogonal, so H has the same
 eigenvalues as A. The entries of H below the first subdiagonal are set
