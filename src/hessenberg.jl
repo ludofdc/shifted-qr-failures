@@ -16,7 +16,7 @@ A must be real: complex arithmetic is used only later, in the QR iteration.
 """
 function hessenberg_form(A)
     T = copy(A)          # work on a copy: A is left untouched
-    m, n = size(T)
+    m = size(T, 1)
     for k in 1:m-2
             nx = norm(@view T[k+1:m, k])    # ‖x‖, x = subdiagonal part of column k
             nx == 0 && continue             # column already zero: nothing to do
