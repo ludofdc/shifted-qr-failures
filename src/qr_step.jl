@@ -7,7 +7,6 @@ overwritten with RQ (step 2). T stays upper Hessenberg and keeps the
 same eigenvalues. T must be complex (ComplexF64), since the rotations
 are complex.
 """
-
 function qr_step!(T)
         m = size(T, 1)
         # vectors of length m-1 to store the pairs (c_i,s_i)

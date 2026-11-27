@@ -23,7 +23,6 @@ Strategies:
   (KEXSH = 10, DAT1 = 3/4). If k is a multiple of 20, μ = H[n,n] + 3/4·|Re H[n,n-1]|;
   else if k is a multiple of 10, μ = H[1,1] + 3/4·|Re H[2,1]|; otherwise the Wilkinson shift.
 """
-
 function compute_shift(H, strategy, k)
     n = size(H, 1)
 

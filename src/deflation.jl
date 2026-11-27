@@ -10,7 +10,6 @@ Return nothing if no subdiagonal entry is negligible.
 The entry is only located, not set to zero: splitting or deflating the matrix 
 is done by the caller.
 """
-
 function find_deflation(H, tol)
     n = size(H, 1)
     for i in n-1:-1:1

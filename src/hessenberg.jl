@@ -14,7 +14,6 @@ subdiagonal) and from the right (to keep the transformation a similarity).
 
 A must be real: complex arithmetic is used only later, in the QR iteration.
 """
-
 function hessenberg_form(A)
     T = copy(A)          # work on a copy: A is left untouched
     m, n = size(T)
