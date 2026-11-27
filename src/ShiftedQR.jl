@@ -26,5 +26,6 @@ export hessenberg_form
 export givens_rotation
 export qr_step!
 export compute_shift
+export find_deflation
 
 end # module
