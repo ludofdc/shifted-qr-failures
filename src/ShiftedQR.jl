@@ -27,5 +27,6 @@ export givens_rotation
 export qr_step!
 export compute_shift
 export find_deflation
+export qr_algorithm
 
 end # module
