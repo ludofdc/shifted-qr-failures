@@ -22,7 +22,7 @@ Returns a NamedTuple with fields:
 - `shift_history`: shift used at each iteration
 """
 function qr_algorithm(H0, strategy; tol=10 * eps(), maxiter=1000)
-    H = complex(H0)
+    H = ComplexF64.(H0)
     n = size(H, 1)
     lo = 1
     iter = 0 
