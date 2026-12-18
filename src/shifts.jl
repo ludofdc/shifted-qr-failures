@@ -8,18 +8,18 @@
 Return the shift μ (a ComplexF64) for one step of the shifted QR iteration.
 
 Arguments:
-- `H`: the active (not yet deflated) block, upper Hessenberg, complex, size n×n with n ≥ 2.
-- `strategy`: a Symbol choosing the shift strategy (see below).
-- `k`: number of iterations since the last deflation (used only by `:wilkinson_exceptional`).
+- H: the active (not yet deflated) block, upper Hessenberg, complex, size n×n with n ≥ 2.
+- strategy: a Symbol choosing the shift strategy (see below).
+- k: number of iterations since the last deflation (used only by :wilkinson_exceptional).
 
 Strategies:
-- `:none`: μ = 0 (unshifted QR).
-- `:rayleigh`: μ = H[n,n] (Rayleigh quotient shift).
-- `:wilkinson`: μ = eigenvalue of the trailing 2×2 block [a b; c d] closest to d = H[n,n],
+- :none: μ = 0 (unshifted QR).
+- :rayleigh: μ = H[n,n] (Rayleigh quotient shift).
+- :wilkinson: μ = eigenvalue of the trailing 2×2 block [a b; c d] closest to d = H[n,n],
   computed as (a+d)/2 ± sqrt(((a-d)/2)^2 + bc) (general nonsymmetric formula, complex sqrt).
   Tie-break: if both eigenvalues are equally close to d, the one with "+" is returned
   (e.g. μ = +1 for the swap matrix [0 1; 1 0]).
-- `:wilkinson_exceptional`: Wilkinson shift with the exceptional shifts of LAPACK ZLAHQR
+- :wilkinson_exceptional: Wilkinson shift with the exceptional shifts of LAPACK ZLAHQR
   (KEXSH = 10, DAT1 = 3/4). If k is a multiple of 20, μ = H[n,n] + 3/4·|Re H[n,n-1]|;
   else if k is a multiple of 10, μ = H[1,1] + 3/4·|Re H[2,1]|; otherwise the Wilkinson shift.
 """

@@ -2,7 +2,7 @@
     givens_rotation(a, b) -> (c, s)
 
 Coefficients of the Givens rotation G = [c s; -conj(s) c] such that
-G * [a, b] = [r, 0]. `c` is real, `s` complex, and G is unitary.
+G * [a, b] = [r, 0]. c is real, s complex, and G is unitary.
 """
 function givens_rotation(a, b)
     ρ = hypot(abs(a), abs(b))

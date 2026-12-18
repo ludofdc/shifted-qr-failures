@@ -6,7 +6,7 @@ study how the iteration behaves near failure (pathological matrices, shift
 strategies, perturbations).
 
 This module contains ONLY the numerical method. It does no plotting, no file
-I/O and sets no random seeds: those belong to `experiments/`.
+I/O and sets no random seeds: those belong to experiments/.
 """
 module ShiftedQR
 

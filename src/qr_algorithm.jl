@@ -1,11 +1,11 @@
 """
     qr_algorithm(H0, strategy; tol = 10*eps(), maxiter = 1000) -> NamedTuple
 
-Compute the eigenvalues of the upper Hessenberg matrix `H0` with the explicit
-shifted QR algorithm: complex QR steps with shifts chosen by `strategy`
-(see `compute_shift`), deflating whenever a subdiagonal entry is negligible
-(see `find_deflation`). General matrices must first be reduced with
-`hessenberg_form`.
+Compute the eigenvalues of the upper Hessenberg matrix H0 with the explicit
+shifted QR algorithm: complex QR steps with shifts chosen by strategy
+(see compute_shift), deflating whenever a subdiagonal entry is negligible
+(see find_deflation). General matrices must first be reduced with
+hessenberg_form.
 
 If the last subdiagonal entry of the active block is negligible, an eigenvalue
 has converged and the block shrinks. If an entry in the middle is negligible,
@@ -15,11 +15,11 @@ QR steps are applied only to the active block H[lo:n, lo:n]: this is enough for
 the eigenvalues, but does not produce the full Schur form.
 
 Returns a NamedTuple with fields:
-- `converged`: true if all eigenvalues were found within `maxiter` iterations
-- `eigenvalues`: diagonal of the final H (meaningful only if `converged`)
-- `iterations`: number of QR steps performed
-- `subdiag_history`: |subdiagonal of H| after each iteration
-- `shift_history`: shift used at each iteration
+- converged: true if all eigenvalues were found within maxiter iterations
+- eigenvalues: diagonal of the final H (meaningful only if converged)
+- iterations: number of QR steps performed
+- subdiag_history: |subdiagonal of H| after each iteration
+- shift_history: shift used at each iteration
 """
 function qr_algorithm(H0, strategy; tol=10 * eps(), maxiter=1000)
     H = ComplexF64.(H0)

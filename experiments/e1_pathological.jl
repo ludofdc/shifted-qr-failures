@@ -1,5 +1,8 @@
 using ShiftedQR, Random, Plots
 
+mkpath("figures")    # create the output folders
+mkpath("results")
+
 rng = Xoshiro(1)    # fixed seed for reproducibility
 C = random_hessenberg(rng, 6) + im * random_hessenberg(rng, 6)  # random 6x6 matrix
 
@@ -9,8 +12,12 @@ matrices = [("swap", swap_matrix()),
             ("P6", cyclic_permutation(6)),
             ("random", C)]
 
-# to order chromatically the subdiagonals entries
+# to chromatically order the subdiagonals entries
 blues = ["#9ec5f4", "#6da7ec", "#3987e5", "#1c5cab", "#0d366b"]
+
+io = open("results/table1_e1.txt", "w")    # table file, "w" = write
+println(io, "# E1: iterations to convergence (no = not converged in 1000 steps)")
+println(io, rpad("# matrix", 12), rpad("strategy", 26), "iterations")
 
 for (name, H) in matrices
     for strategy in [:none, :rayleigh, :wilkinson, :wilkinson_exceptional]
@@ -23,6 +30,7 @@ for (name, H) in matrices
             n = "no"
         end
         println(name, " ", strategy, " ", n)
+        println(io, rpad(name, 12), rpad(string(strategy), 26), n)    # in the output file
 
         # convergence plot: one curve per subdiagonal entry
         p = plot(yscale = :log10, xlims = (0, 26), ylims = (1e-20, 1e2),
@@ -37,3 +45,5 @@ for (name, H) in matrices
         savefig(p, "figures/e1_$(name)_$(strategy).pdf")
     end
 end
+
+close(io)
