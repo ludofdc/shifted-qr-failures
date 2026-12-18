@@ -9,6 +9,9 @@ matrices = [("swap", swap_matrix()),
             ("P6", cyclic_permutation(6)),
             ("random", C)]
 
+# to order chromatically the subdiagonals entries
+blues = ["#9ec5f4", "#6da7ec", "#3987e5", "#1c5cab", "#0d366b"]
+
 for (name, H) in matrices
     for strategy in [:none, :rayleigh, :wilkinson, :wilkinson_exceptional]
         r = qr_algorithm(H, strategy)
@@ -22,14 +25,14 @@ for (name, H) in matrices
         println(name, " ", strategy, " ", n)
 
         # convergence plot: one curve per subdiagonal entry
-        p = plot(yscale = :log10, xlims = (0, 31), ylims = (1e-20, 1e2),
+        p = plot(yscale = :log10, xlims = (0, 26), ylims = (1e-20, 1e2),
                  xlabel = "QR step", ylabel = "|h(i+1,i)|",
                  legend = :bottomleft, size = (400, 300))
         for i in 1:size(H, 1)-1
             y = [row[i] for row in r.subdiag_history]
             y[y .== 0] .= NaN    # log scale cannot show 0
             plot!(p, y, marker = :circle, markersize = 3, markerstrokewidth = 0,
-                  label = "|h$(i+1),$(i)|")
+                  color = blues[end - size(H, 1) + 1 + i], label = "|h$(i+1),$(i)|")
         end
         savefig(p, "figures/e1_$(name)_$(strategy).pdf")
     end
