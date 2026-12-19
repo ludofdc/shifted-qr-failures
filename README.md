@@ -1,0 +1,76 @@
+# Failures of the shifted QR algorithm
+
+**Author:** Ludovico Fecia di Cossato
+MATH-GA.2043 Scientific Computing, NYU Courant, Fall 2026
+
+## Description
+
+The code implements the explicit shifted QR algorithm in complex arithmetic.
+It takes in a matrix A and reduces it in Hessenberg form via Householder reflections.
+Then drives it to upper triangular form via similarity transformations using Givens rotations.
+At each step a shift is introduced in different ways (Rayleigh, Wilkinson, Wilkinson+exceptional), 
+the eigenvalue closest to the shift ends up on the last diagonal entry, it is stored and the matrix is deflated.
+
+Experiment E0 validates the full pipeline (Hessenberg reduction followed by the QR iteration
+with the Wilkinson shift) on random real matrices, comparing the computed eigenvalues with
+`LinearAlgebra.eigvals`. This is needed because E1 and E2 only use matrices that are
+already in Hessenberg form, so they never actually call `hessenberg_form`.
+
+Experiment E1 studies whether and how fast the algorithm converges with each shift strategy
+on pathological matrices: the swap matrix, the cyclic permutations P_n (n = 3, 4, 6),
+and a random complex Hessenberg matrix for comparison.
+
+Experiment E2 studies whether a small perturbation helps the algorithm escape these failures:
+it measures the number of QR steps needed for P_n + εE, with E a random complex Hessenberg
+matrix of norm 1, as ε varies.
+
+## Requirements
+
+- Julia 1.12.7
+- Packages (exact versions are pinned in `Manifest.toml`):
+  - Plots v1.41.11
+  - Statistics v1.11.5 (standard library)
+  - LinearAlgebra v1.12.0 (standard library)
+  - Random v1.11.0 (standard library)
+  - Test v1.11.0 (standard library)
+- Results obtained on: MacBook Air M4, macOS Tahoe 26.6.2
+
+## Reproducing the results
+
+```bash
+git clone https://github.com/ludofdc/shifted-qr-failures.git
+cd shifted-qr-failures
+julia --project=. -e 'using Pkg; Pkg.instantiate()'
+julia --project=. RUNME.jl
+```
+
+`Pkg.instantiate()` installs the exact versions of packages listed in `Manifest.toml`, needed only once.
+It can take a few minutes.
+`RUNME.jl` runs the whole project and writes all figures to `figures/` and all tables to `results/`, inside the repository. 
+It takes less than a minute.
+
+
+## Outputs
+
+| File | Report |
+|---|---|
+| `figures/e1_<matrix>_<strategy>.pdf` | Figure 1 |
+| `figures/e2_P3.pdf`, `e2_P4.pdf`, `e2_P6.pdf` | Figure 2 |
+| `results/table1_e0.txt` | Table 0 |
+| `results/table1_e1.txt` | Table 1 |
+| `results/table2_e2.txt` | Table 2 |
+
+All random number generators are seeded explicitly to guarantee reproducibility: 
+`Xoshiro(n)` for the nxn matrix for E0.
+`Xoshiro(1)` for the random Hessenberg matrix for E1.
+`Xoshiro(seed)` with seed from 1 to 21 for the perturbation matrices used in E2.
+
+## Repository layout
+
+```
+src/            the method (module ShiftedQR): one file per component
+experiments/    one script per experiment (E0, E1, E2)
+figures/        created by RUNME.jl (not in the repository)
+results/        created by RUNME.jl (not in the repository)
+RUNME.jl        runs every experiment
+```
