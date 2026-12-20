@@ -14,6 +14,10 @@ println(io, "# E2: QR steps to convergence for P_n + eps*E, 21 random E (seeds 1
 println(io, "# NaN = at least one run did not converge in 1000 steps")
 println(io, rpad("# n", 6), rpad("strategy", 26), rpad("eps", 12), rpad("median", 10), rpad("min", 8), "max")
 
+io_slopes = open("results/table2b_slopes.txt", "w")
+println(io_slopes, "# E2: extra QR steps per decade of eps, linear fit of the medians for eps = 1e-3 ... 1e-15")
+println(io_slopes, rpad("# n", 5), rpad("strategy", 24), "steps per decade")
+
 for n in [3, 4, 6]
     # one plot per n
     p = plot(xscale = :log10, xflip = true, ylims = (0, 80),
@@ -46,6 +50,13 @@ for n in [3, 4, 6]
             println(n, " ", strategy, " ", ε, " ", median(y))
             println(io, rpad(n, 6), rpad(string(strategy), 26), rpad(ε, 12),
                     rpad(median(y), 10), rpad(minimum(y), 8), maximum(y))
+        end
+        
+        # slope of the median against log10(1/ε): Rayleigh and Wilkinson only
+        if strategy == :rayleigh || strategy == :wilkinson
+            x = collect(3:15)                  # log10(1/ε)
+            b = [ones(13) x] \ med[3:15]
+            println(io_slopes, rpad(n, 5), rpad(string(strategy), 24), round(b[2], digits=2))
         end
 
         # curve with a band from min to max (no shift never converges: not plotted)

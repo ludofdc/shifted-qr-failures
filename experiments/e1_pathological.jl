@@ -1,4 +1,4 @@
-using ShiftedQR, Random, Plots
+using ShiftedQR, Random, LinearAlgebra, Plots
 
 mkpath("figures")    # create the output folders
 mkpath("results")
@@ -46,4 +46,24 @@ for (name, H) in matrices
     end
 end
 
+close(io)
+
+
+# Rate check: random matrix without shift
+# Each subdiagonal entry should decay like |λ(j+1)/λ(j)|^k.
+# Fit log10|h(j+1,j)| = a + b*k over steps 100-200: the measured ratio per step is 10^b.
+r = qr_algorithm(C, :none)
+λ = sort(abs.(eigvals(C)), rev = true)    # eigenvalue moduli, largest first
+steps = 100:200
+
+io = open("results/table1b_rates.txt", "w")
+println(io, "# E1 rate check: random matrix, no shift, fit over steps 100-200")
+println(io, rpad("# entry", 10), rpad("predicted", 12), "measured")
+for j in 1:5
+    y = [row[j] for row in r.subdiag_history[steps]]
+    if all(y .> 0)    # skip entries already deflated (set to 0)
+        b = [ones(length(steps)) collect(steps)] \ log10.(y)
+        println(io, rpad("h$(j+1),$j", 10), rpad(round(λ[j+1]/λ[j], digits=4), 12), round(10^b[2], digits=4))
+    end
+end
 close(io)
