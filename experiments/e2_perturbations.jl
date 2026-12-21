@@ -22,7 +22,8 @@ for n in [3, 4, 6]
     # one plot per n
     p = plot(xscale = :log10, xflip = true, ylims = (0, 80),
              xlabel = "perturbation size ε", ylabel = "QR steps to convergence",
-             title = "n = $n", legend = :topleft, size = (400, 300))
+             title = "n = $n", legend = :topleft, size = (400, 300),
+             tickfontsize = 12, guidefontsize = 14, legendfontsize = 10, titlefontsize = 14)
 
     for strategy in [:none, :rayleigh, :wilkinson, :wilkinson_exceptional]
         # median, min and max over the 21 seeds, one value per ε
@@ -71,3 +72,4 @@ for n in [3, 4, 6]
 end
 
 close(io)
+close(io_slopes)

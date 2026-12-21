@@ -33,9 +33,11 @@ for (name, H) in matrices
         println(io, rpad(name, 12), rpad(string(strategy), 26), n)    # in the output file
 
         # convergence plot: one curve per subdiagonal entry
-        p = plot(yscale = :log10, xlims = (0, 26), ylims = (1e-20, 1e2),
+        p = plot(yscale = :log10, xlims = (0, 25), ylims = (1e-20, 1e2),
                  xlabel = "QR step", ylabel = "|h(i+1,i)|",
-                 legend = :bottomleft, size = (400, 300))
+                 legend = :bottomleft, size = (400, 300),
+                 tickfontsize = 14, guidefontsize = 16, legendfontsize = 11)
+                 
         for i in 1:size(H, 1)-1
             y = [row[i] for row in r.subdiag_history]
             y[y .== 0] .= NaN    # log scale cannot show 0
