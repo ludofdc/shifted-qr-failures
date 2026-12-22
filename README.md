@@ -6,8 +6,8 @@ MATH-GA.2043 Scientific Computing, NYU Courant, Fall 2026
 ## Description
 
 The code implements the explicit shifted QR algorithm in complex arithmetic.
-It takes in a matrix A and reduces it in Hessenberg form via Householder reflections.
-Then drives it to upper triangular form via similarity transformations using Givens rotations.
+A matrix A can be reduced to Hessenberg form via Householder reflections (`hessenberg_form`).
+The QR iteration (`qr_algorithm`) takes a Hessenberg matrix and drives it to upper triangular form via similarity transformations using Givens rotations.
 At each step a shift is introduced in different ways (Rayleigh, Wilkinson, Wilkinson+exceptional), 
 the eigenvalue closest to the shift ends up on the last diagonal entry, it is stored and the matrix is deflated.
 
@@ -54,13 +54,13 @@ It takes less than a minute.
 
 | File | Report |
 |---|---|
-| `figures/e1_<matrix>_<strategy>.pdf` | Figure 1 |
+| `figures/e1_<matrix>_<strategy>.pdf` | Figure 1 (P3 and random matrix), Figure 3 (appendix, other matrices) |
 | `figures/e2_P3.pdf`, `e2_P4.pdf`, `e2_P6.pdf` | Figure 2 |
-| `results/table1_e0.txt`      | Table 0 |
+| `results/table0_validation.txt` | E0 validation, Section 3 |
 | `results/table1_e1.txt`      | Table 1 |
 | `results/table1b_rates.txt`  | Table 2 |
-| `results/table2_e2.txt`      | Table 3 |
-| `results/table2b_slopes.txt` | Table 4 |
+| `results/table2_e2.txt`      | data plotted in Figure 2 |
+| `results/table2b_slopes.txt` | Table 3 |
 
 All random number generators are seeded explicitly to guarantee reproducibility: 
 `Xoshiro(n)` for the nxn matrix for E0.
