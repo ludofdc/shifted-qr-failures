@@ -54,8 +54,9 @@ It takes less than a minute.
 
 | File | Report |
 |---|---|
-| `figures/e1_<matrix>_<strategy>.pdf` | Figure 1 (P3 and random matrix), Figure 3 (appendix, other matrices) |
-| `figures/e2_P3.pdf`, `e2_P4.pdf`, `e2_P6.pdf` | Figure 2 |
+| `figures/fig1_<matrix>_<strategy>.pdf` | Figure 1 (P3 and random matrix) |
+| `figures/fig2_P3.pdf`, `fig2_P4.pdf`, `fig2_P6.pdf` | Figure 2 |
+| `figures/fig3_<matrix>_<strategy>.pdf` | Figure 3 (appendix: swap, P4, P6) |
 | `results/table0_validation.txt` | E0 validation, Section 3 |
 | `results/table1_e1.txt`      | Table 1 |
 | `results/table1b_rates.txt`  | Table 2 |

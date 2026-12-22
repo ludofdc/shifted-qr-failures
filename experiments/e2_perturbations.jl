@@ -68,7 +68,7 @@ for n in [3, 4, 6]
         end
     end
 
-    savefig(p, "figures/e2_P$(n).pdf")
+    savefig(p, "figures/fig2_P$(n).pdf") 
 end
 
 close(io)

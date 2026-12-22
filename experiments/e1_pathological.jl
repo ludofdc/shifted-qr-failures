@@ -44,7 +44,8 @@ for (name, H) in matrices
             plot!(p, y, marker = :circle, markersize = 3, markerstrokewidth = 0,
                   color = blues[end - size(H, 1) + 1 + i], label = "|h$(i+1),$(i)|")
         end
-        savefig(p, "figures/e1_$(name)_$(strategy).pdf")
+        fig = name in ("P3", "random") ? "fig1" : "fig3"
+        savefig(p, "figures/$(fig)_$(name)_$(strategy).pdf")
     end
 end
 
