@@ -7,7 +7,7 @@ epsilons = [exp10(-k) for k in 1:15]
 
 labels = Dict(:rayleigh => "Rayleigh",
               :wilkinson => "Wilkinson",
-              :wilkinson_exceptional => "Wilkinson + exceptional")
+              :wilkinson_exceptional => "Wilkinson + exc")
 
 io = open("results/table2_e2.txt", "w")
 println(io, "# E2: QR steps to convergence for P_n + eps*E, 21 random E (seeds 1-21), ||E|| = 1")
@@ -20,7 +20,7 @@ println(io_slopes, rpad("# n", 5), rpad("strategy", 24), "steps per decade")
 
 for n in [3, 4, 6]
     # one plot per n
-    p = plot(xscale = :log10, xflip = true, ylims = (0, 80),
+    p = plot(xscale = :log10, xflip = true, ylims = (0, 90),
              xlabel = "perturbation size ε", ylabel = "QR steps to convergence",
              title = "n = $n", legend = :topleft, size = (400, 300),
              tickfontsize = 12, guidefontsize = 14, legendfontsize = 10, titlefontsize = 14)
