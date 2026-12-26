@@ -3,6 +3,8 @@
 **Author:** Ludovico Fecia di Cossato
 MATH-GA.2043 Scientific Computing, NYU Courant, Fall 2026
 
+**Full report:** [report/report.pdf](report/report.pdf)
+
 ## Description
 
 The code implements the explicit shifted QR algorithm in complex arithmetic.
